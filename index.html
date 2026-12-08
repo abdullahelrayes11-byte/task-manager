@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المهام</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>إدارة المهام</h1>
+      <p class="hint">أضف مهمة، تابع حالتها، والبيانات محفوظة على Supabase.</p>
+    </header>
+
+    <form id="task-form" class="card form">
+      <div class="field">
+        <label for="title">اسم المهمة</label>
+        <input id="title" type="text" maxlength="100" placeholder="مثال: تجهيز تقرير المدرسة" required>
+      </div>
+
+      <div class="field">
+        <label for="description">الوصف</label>
+        <textarea id="description" rows="3" maxlength="500" placeholder="اكتب تفاصيل المهمة (اختياري)"></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn">إضافة المهمة</button>
+      <p id="form-message" class="message" role="status"></p>
+    </form>
+
+    <div class="list-head">
+      <h2>المهام</h2>
+      <span id="count" class="count"></span>
+    </div>
+
+    <div id="tasks" class="tasks">
+      <p class="message">جاري تحميل المهام...</p>
+    </div>
+    <p id="list-message" class="message" role="status"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
