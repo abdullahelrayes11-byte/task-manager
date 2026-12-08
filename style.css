@@ -184,6 +184,10 @@ button:disabled {
   color: #1f7a3f;
 }
 
+.message.muted {
+  color: #616e7c;
+}
+
 @media (max-width: 520px) {
   body {
     padding: 12px;
