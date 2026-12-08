@@ -16,7 +16,7 @@ The interface is in Arabic and works on phone and desktop.
 
 - HTML, CSS, JavaScript (no framework)
 - Supabase for the database
-- Vercel for hosting
+- GitHub Pages for hosting
 
 ## Project structure
 
@@ -57,10 +57,13 @@ create policy "tasks_select" on tasks for select using (true);
 create policy "tasks_insert" on tasks for insert with check (true);
 create policy "tasks_update" on tasks for update using (true);
 create policy "tasks_delete" on tasks for delete using (true);
+
+grant select, insert, update, delete on table tasks to anon, authenticated;
+grant usage, select on sequence tasks_id_seq to anon, authenticated;
 ```
 
 `status` holds one of `todo`, `doing`, `done`.
 
 ## Live version
 
-Add the deployed link here.
+https://abdullahelrayes11-byte.github.io/task-manager/
