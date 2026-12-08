@@ -46,7 +46,7 @@ function render() {
   countLabel.textContent = tasks.length ? `عدد المهام: ${tasks.length}` : "";
 
   if (tasks.length === 0) {
-    tasksBox.innerHTML = '<p class="message">لا توجد مهام بعد. أضف أول مهمة من الأعلى.</p>';
+    tasksBox.innerHTML = '<p class="message muted">لا توجد مهام بعد. أضف أول مهمة من الأعلى.</p>';
     return;
   }
 
@@ -101,6 +101,7 @@ async function loadTasks() {
 
 async function addTask(event) {
   event.preventDefault();
+  setMessage(formMessage, "", true);
 
   const title = titleInput.value.trim();
   const description = descriptionInput.value.trim();
